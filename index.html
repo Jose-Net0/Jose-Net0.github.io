@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Portfólio de José Neto (@Jose-Net0) — Estudante de Licenciatura em Computação no IFTM e bolsista PIBID. Projetos em Java, Spring Boot, Python ML, C/C++ e Web."
+  >
+  <title>José Neto — Portfólio | Computação &amp; Desenvolvimento de Software</title>
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Tipografia editorial: Space Grotesk + Instrument Serif + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Padrão escuro (fundo preto com formas brancas). Persiste a inversão caso escolhida -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var theme = saved === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Fundo cinético monocromático invertível + grão editorial sutil -->
+  <canvas id="kinetic-canvas" class="kinetic-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Barra de progresso de leitura -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Cabeçalho fixo com linha divisória de 1px -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" id="nav-brand">JOSÉ NETO</a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#projetos" class="nav-link">Projetos</a>
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#habilidades" class="nav-link">Stack</a>
+        <a href="#jornada" class="nav-link">Trajetória</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="motion-switch"
+          id="motion-toggle"
+          aria-pressed="false"
+          aria-label="Pausar movimento do fundo"
+          title="Pausar ou retomar o movimento das formas no fundo"
+        >
+          <span class="motion-icon" id="motion-toggle-icon" aria-hidden="true">⏸</span>
+          <span class="motion-label" id="motion-toggle-label">Pausar</span>
+        </button>
+
+        <button
+          type="button"
+          class="polarity-switch"
+          id="theme-toggle"
+          aria-pressed="false"
+          aria-label="Inverter cores para fundo branco com formas pretas"
+          title="Inverter polaridade (preto ↔ branco)"
+        >
+          <span class="polarity-icon" aria-hidden="true"></span>
+          <span class="polarity-label" id="theme-toggle-label">Inverter · Branco</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle-text">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer mobile -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="container mobile-nav" aria-label="Navegação mobile">
+        <a href="#projetos" class="mobile-nav-link">Projetos →</a>
+        <a href="#sobre" class="mobile-nav-link">Sobre →</a>
+        <a href="#habilidades" class="mobile-nav-link">Stack →</a>
+        <a href="#jornada" class="mobile-nav-link">Trajetória →</a>
+        <a href="#contato" class="mobile-nav-link">Contato →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Hero Editorial -->
+    <section class="hero-section" id="inicio">
+      <div class="container">
+        <div class="hero-meta-bar reveal">
+          <div class="meta-cell">
+            <span class="meta-key">BASE</span>
+            <span class="meta-val" id="hero-location">Uberlândia / MG</span>
+          </div>
+          <div class="meta-cell meta-cell-right">
+            <span class="meta-key">FOCO</span>
+            <span class="meta-val" id="hero-focus">Java, Spring Boot, Python ML &amp; Web</span>
+          </div>
+        </div>
+
+        <h1 class="hero-display reveal" id="hero-display">
+          <span id="hero-lead">Engenharia de software</span>
+          <em class="hero-serif" id="hero-accent">do back-end</em>
+          <span id="hero-tail">aos dados e à web.</span>
+        </h1>
+
+        <div class="hero-bottom-grid reveal">
+          <div class="hero-intro">
+            <p class="hero-name-tag" id="hero-name-inline">José Neto · @Jose-Net0</p>
+            <p class="hero-summary" id="hero-summary">
+              Estudante de Licenciatura em Computação no IFTM (Uberlândia/MG) e bolsista PIBID. Desenvolvo APIs em Java &amp; Spring Boot, pipelines de Machine Learning em Python e interfaces web responsivas.
+            </p>
+          </div>
+
+          <div class="hero-controls">
+            <div class="hero-cta-group">
+              <a href="#projetos" class="btn btn-primary">
+                <span>Ver projetos</span>
+                <span class="btn-arrow" aria-hidden="true">↓</span>
+              </a>
+              <a href="#contato" class="btn btn-secondary">
+                <span>Contato</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="hero-socials" id="hero-socials" aria-label="Links externos"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projetos (Índice Interativo) -->
+    <section class="section" id="projetos">
+      <div class="container">
+        <div class="section-top reveal">
+          <div class="section-heading">
+            <span class="section-index">01</span>
+            <h2 class="section-title">Projetos no GitHub</h2>
+          </div>
+          <div class="filter-bar" id="project-filters" role="group" aria-label="Filtrar projetos por categoria"></div>
+        </div>
+
+        <div class="projects-list" id="projects-list"></div>
+
+        <!-- Barra de sincronização híbrida com a API do GitHub -->
+        <div class="github-sync-bar reveal" id="github-sync-bar">
+          <div class="sync-info">
+            <span class="meta-key">GITHUB SYNC</span>
+            <span class="sync-status" id="github-sync-status">Conectado a @Jose-Net0</span>
+          </div>
+          <div class="sync-actions">
+            <button
+              type="button"
+              class="sync-btn"
+              id="github-sync-btn"
+              aria-label="Sincronizar projetos com o GitHub agora"
+            >
+              <span class="sync-btn-label">Atualizar do GitHub</span>
+              <span class="sync-btn-icon" aria-hidden="true">↻</span>
+            </button>
+            <a
+              id="github-profile-link"
+              class="link-external"
+              href="https://github.com/Jose-Net0"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Perfil GitHub <span class="arrow-ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-top reveal">
+          <div class="section-heading">
+            <span class="section-index">02</span>
+            <h2 class="section-title">Sobre &amp; formação</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <figure class="about-figure reveal">
+            <img
+              id="about-avatar"
+              class="about-avatar"
+              src="assets/avatar.svg"
+              alt="Foto de perfil de José Neto"
+              width="320"
+              height="320"
+            >
+            <figcaption class="about-caption">
+              IFTM · Licenciatura em Computação · Bolsista PIBID
+            </figcaption>
+          </figure>
+
+          <div class="about-content reveal">
+            <div class="about-bio" id="about-bio"></div>
+            <div class="principles-grid" id="principles-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack / Habilidades -->
+    <section class="section" id="habilidades">
+      <div class="container">
+        <div class="section-top reveal">
+          <div class="section-heading">
+            <span class="section-index">03</span>
+            <h2 class="section-title">Stack &amp; domínio</h2>
+          </div>
+          <p class="section-note">
+            Indicador objetivo: ● ● ● Confortável · ● ● ○ Praticando · ● ○ ○ Explorando
+          </p>
+        </div>
+
+        <div class="skills-matrix" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Trajetória -->
+    <section class="section" id="jornada">
+      <div class="container">
+        <div class="section-top reveal">
+          <div class="section-heading">
+            <span class="section-index">04</span>
+            <h2 class="section-title">Trajetória acadêmica &amp; técnica</h2>
+          </div>
+        </div>
+
+        <div class="timeline-grid" id="journey-timeline"></div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-header">
+            <span class="section-index">05</span>
+            <h2 class="contact-title">
+              Disponível para estágio ou vaga <em class="hero-serif">júnior</em>.
+            </h2>
+            <p class="contact-description">
+              Aberto a oportunidades presenciais em Uberlândia/MG, híbridas ou remotas em desenvolvimento back-end, dados ou front-end.
+            </p>
+          </div>
+
+          <div class="contact-bar">
+            <code class="contact-email" id="contact-email-display">github.com/Jose-Net0</code>
+            <div class="contact-actions">
+              <button type="button" class="btn btn-primary" id="copy-contact-btn">
+                <span>Copiar GitHub</span>
+                <span class="btn-arrow" aria-hidden="true">❐</span>
+              </button>
+              <a href="https://github.com/Jose-Net0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="primary-contact-btn">
+                <span>Abrir GitHub</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-socials" id="contact-socials" aria-label="Links de contato"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" id="footer-copy">© 2026 José Neto (@Jose-Net0)</p>
+      <span class="footer-note">Uberlândia / MG · IFTM</span>
+      <a href="#inicio" class="footer-top-link">Topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- Modal de detalhes do projeto -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <div class="modal-meta">
+          <span class="modal-category" id="modal-category"></span>
+          <span class="modal-year" id="modal-year"></span>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Fechar detalhes">
+          Fechar ✕
+        </button>
+      </div>
+
+      <div class="modal-preview" id="modal-preview"></div>
+
+      <div class="modal-body">
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-description" id="modal-description"></p>
+
+        <div class="modal-section">
+          <h4 class="modal-subtitle">Destaques técnicos</h4>
+          <ul class="modal-learnings" id="modal-learnings"></ul>
+        </div>
+
+        <div class="modal-tags" id="modal-tags"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificação -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

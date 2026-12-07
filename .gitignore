@@ -1,0 +1,45 @@
+# Arquivos pessoais, rascunhos e credenciais
+.env
+.env.*
+*.local
+*.key
+*.pem
+*.secret
+secrets.*
+notas.*
+rascunho*
+anotacoes*
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# Sistema operacional (Windows, macOS e Linux)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+*~
+
+# Logs, temporários e backups
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+
+# Dependências, caches, builds e pastas auxiliares de ferramentas locais
+node_modules/
+.cache/
+dist/
+build/
+.gemini/
+.agent/
