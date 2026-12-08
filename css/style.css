@@ -266,6 +266,33 @@ main,
   border-color: var(--invert-bg);
 }
 
+.motion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.motion-icon svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.motion-icon .icon-play {
+  display: none;
+}
+
+.motion-switch[aria-pressed="true"] .icon-pause {
+  display: none;
+}
+
+.motion-switch[aria-pressed="true"] .icon-play {
+  display: block;
+}
+
 .polarity-icon {
   width: 14px;
   height: 14px;

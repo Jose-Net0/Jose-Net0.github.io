@@ -68,7 +68,15 @@
           aria-label="Pausar movimento do fundo"
           title="Pausar ou retomar o movimento das formas no fundo"
         >
-          <span class="motion-icon" id="motion-toggle-icon" aria-hidden="true">⏸</span>
+          <span class="motion-icon" aria-hidden="true">
+            <svg class="icon-pause" viewBox="0 0 16 16" fill="none">
+              <rect x="3.5" y="2.5" width="3" height="11" fill="currentColor" />
+              <rect x="9.5" y="2.5" width="3" height="11" fill="currentColor" />
+            </svg>
+            <svg class="icon-play" viewBox="0 0 16 16" fill="none">
+              <polygon points="4,2.5 13.5,8 4,13.5" fill="currentColor" />
+            </svg>
+          </span>
           <span class="motion-label" id="motion-toggle-label">Pausar</span>
         </button>
 

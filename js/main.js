@@ -1333,7 +1333,6 @@
 
   function setupMotionToggle() {
     var btn = document.getElementById("motion-toggle");
-    var iconEl = document.getElementById("motion-toggle-icon");
     var labelEl = document.getElementById("motion-toggle-label");
     if (!btn || !kineticController) {
       return;
@@ -1346,9 +1345,6 @@
         "aria-label",
         paused ? "Retomar movimento do fundo" : "Pausar movimento do fundo"
       );
-      if (iconEl) {
-        iconEl.textContent = paused ? "▶" : "⏸";
-      }
       if (labelEl) {
         labelEl.textContent = paused ? "Animar" : "Pausar";
       }
