@@ -8,12 +8,27 @@
   "use strict";
 
   var data = window.PORTFOLIO_DATA || {};
-  var activeProjects = Array.isArray(data.projects) ? data.projects.slice() : [];
+  function getBaseProjects() {
+    var gh = data.github || {};
+    if (
+      gh.useAutoReadmeProjects &&
+      Array.isArray(window.GITHUB_AUTO_PROJECTS) &&
+      window.GITHUB_AUTO_PROJECTS.length > 0
+    ) {
+      return window.GITHUB_AUTO_PROJECTS.slice();
+    }
+    return Array.isArray(data.projects) ? data.projects.slice() : [];
+  }
+  var activeProjects = getBaseProjects();
   var activeCategory = "Todos";
+  var INITIAL_VISIBLE_PROJECTS = 3;
+  var showAllProjects = false;
   var lastFocusedElement = null;
   var toastTimer = null;
   var kineticController = null;
   var readmeCache = {};
+  var modalOpenToken = 0;
+  var activeGalleryController = null;
 
   /* --------------------------------------------------------------------------
      UTILITÁRIOS SEGUROS
@@ -619,24 +634,52 @@
       });
     });
 
-    // Bloco de contato adaptativo: usa e-mail se configurado, caso contrário GitHub
-    var hasEmail = typeof profile.email === "string" && profile.email.trim() !== "";
+    // Bloco de contato adaptativo: exibe e-mail com mailto pré-preenchido + botão LinkedIn (ou fallback)
+    var rawEmail = typeof profile.email === "string" ? profile.email.trim() : "";
+    var hasEmail = rawEmail !== "";
+    var linkedinHref = sanitizeUrl(socials.linkedin, false);
+    var channelLabel = hasEmail ? "E-MAIL" : "GITHUB";
     var displayValue = hasEmail
-      ? profile.email.trim()
+      ? rawEmail
       : contact.primaryDisplay || "github.com/Jose-Net0";
     var copyLabel = hasEmail
       ? "Copiar e-mail"
       : contact.primaryCopyLabel || "Copiar GitHub";
-    var actionLabel = hasEmail
-      ? "Enviar e-mail"
-      : contact.primaryActionLabel || "Abrir GitHub";
-    var actionUrl = hasEmail
-      ? sanitizeUrl("mailto:" + profile.email.trim(), true)
-      : sanitizeUrl(contact.primaryActionUrl || socials.github, false);
+
+    var actionLabel = linkedinHref
+      ? "Falar no LinkedIn"
+      : hasEmail
+        ? "Enviar e-mail"
+        : contact.primaryActionLabel || "Abrir GitHub";
+    var actionUrl = linkedinHref
+      ? linkedinHref
+      : hasEmail
+        ? sanitizeUrl(
+            "mailto:" + rawEmail + "?subject=" + encodeURIComponent("Contato pelo Portfólio"),
+            true
+          )
+        : sanitizeUrl(contact.primaryActionUrl || socials.github, false);
+    var actionOpensNewTab = Boolean(linkedinHref || !hasEmail);
+
+    var channelLabelEl = document.getElementById("contact-channel-label");
+    if (channelLabelEl) {
+      channelLabelEl.textContent = channelLabel;
+    }
 
     var emailDisplay = document.getElementById("contact-email-display");
     if (emailDisplay) {
       emailDisplay.textContent = displayValue;
+      if (hasEmail) {
+        var mailtoHref = sanitizeUrl(
+          "mailto:" + rawEmail + "?subject=" + encodeURIComponent("Contato pelo Portfólio"),
+          true
+        );
+        if (mailtoHref) {
+          emailDisplay.href = mailtoHref;
+        }
+      } else {
+        emailDisplay.href = sanitizeUrl(contact.primaryActionUrl || socials.github, false) || "#contato";
+      }
     }
 
     var copyBtn = document.getElementById("copy-contact-btn");
@@ -650,12 +693,12 @@
     var primaryContactBtn = document.getElementById("primary-contact-btn");
     if (primaryContactBtn && actionUrl) {
       primaryContactBtn.href = actionUrl;
-      if (hasEmail) {
-        primaryContactBtn.removeAttribute("target");
-        primaryContactBtn.removeAttribute("rel");
-      } else {
+      if (actionOpensNewTab) {
         primaryContactBtn.target = "_blank";
         primaryContactBtn.rel = "noopener noreferrer";
+      } else {
+        primaryContactBtn.removeAttribute("target");
+        primaryContactBtn.removeAttribute("rel");
       }
       var primaryTextSpan = primaryContactBtn.querySelector("span:first-child");
       if (primaryTextSpan) {
@@ -674,6 +717,12 @@
     }
   }
 
+  var DEMO_FILTER_LABEL = "Demo Online";
+
+  function projectHasDemo(project) {
+    return Boolean(project && sanitizeUrl(project.demoUrl, false));
+  }
+
   function renderProjectFilters() {
     var filterBar = document.getElementById("project-filters");
     var projects = activeProjects;
@@ -683,6 +732,7 @@
 
     var counts = { Todos: projects.length };
     var categories = ["Todos"];
+    var demoCount = 0;
 
     projects.forEach(function (project) {
       if (project.category) {
@@ -692,7 +742,15 @@
         }
         counts[project.category] += 1;
       }
+      if (projectHasDemo(project)) {
+        demoCount += 1;
+      }
     });
+
+    if (demoCount > 0) {
+      counts[DEMO_FILTER_LABEL] = demoCount;
+      categories.push(DEMO_FILTER_LABEL);
+    }
 
     if (categories.indexOf(activeCategory) === -1) {
       activeCategory = "Todos";
@@ -706,6 +764,7 @@
       btn.setAttribute("aria-pressed", String(category === activeCategory));
       btn.addEventListener("click", function () {
         activeCategory = category;
+        showAllProjects = false;
         renderProjectFilters();
         renderProjects();
       });
@@ -723,12 +782,43 @@
     var filtered =
       activeCategory === "Todos"
         ? projects
-        : projects.filter(function (project) {
-            return project.category === activeCategory;
-          });
+        : activeCategory === DEMO_FILTER_LABEL
+          ? projects.filter(projectHasDemo)
+          : projects.filter(function (project) {
+              return project.category === activeCategory;
+            });
+
+    var visibleProjects = showAllProjects
+      ? filtered
+      : filtered.slice(0, INITIAL_VISIBLE_PROJECTS);
+
+    var moreWrap = document.getElementById("projects-more-wrap");
+    var moreBtn = document.getElementById("projects-more-btn");
+    var moreLabel = document.getElementById("projects-more-label");
+    var moreArrow = document.getElementById("projects-more-arrow");
+
+    if (moreWrap && moreBtn && moreLabel && moreArrow) {
+      if (filtered.length <= INITIAL_VISIBLE_PROJECTS) {
+        moreWrap.hidden = true;
+      } else {
+        moreWrap.hidden = false;
+        moreBtn.setAttribute("aria-expanded", String(showAllProjects));
+        if (showAllProjects) {
+          moreLabel.textContent = "Mostrar menos";
+          moreArrow.textContent = "↑";
+        } else {
+          var remaining = filtered.length - INITIAL_VISIBLE_PROJECTS;
+          moreLabel.textContent =
+            "Mostrar mais (+" +
+            remaining +
+            (remaining === 1 ? " projeto)" : " projetos)");
+          moreArrow.textContent = "↓";
+        }
+      }
+    }
 
     list.textContent = "";
-    filtered.forEach(function (project, idx) {
+    visibleProjects.forEach(function (project, idx) {
       var num = (idx + 1 < 10 ? "0" : "") + String(idx + 1);
       var row = createEl("article", "project-row");
       row.tabIndex = 0;
@@ -815,6 +905,17 @@
     });
   }
 
+  function setupProjectsMoreToggle() {
+    var btn = document.getElementById("projects-more-btn");
+    if (!btn) {
+      return;
+    }
+    btn.addEventListener("click", function () {
+      showAllProjects = !showAllProjects;
+      renderProjects();
+    });
+  }
+
   function renderSkills() {
     var grid = document.getElementById("skills-grid");
     if (!grid || !Array.isArray(data.skillGroups)) {
@@ -822,32 +923,34 @@
     }
 
     grid.textContent = "";
-    data.skillGroups.forEach(function (group) {
-      var col = createEl("article", "skill-column reveal");
-      col.appendChild(createEl("h3", "skill-col-title", group.category || ""));
-      col.appendChild(createEl("p", "skill-col-desc", group.description || ""));
+    data.skillGroups.forEach(function (group, idx) {
+      var num = (idx + 1 < 10 ? "0" : "") + String(idx + 1);
+      var row = createEl("article", "skill-row reveal");
 
-      var list = createEl("ul", "skill-items");
+      var head = createEl("div", "skill-row-head");
+      head.appendChild(createEl("span", "skill-row-index", num));
+      head.appendChild(createEl("h3", "skill-row-title", group.category || ""));
+      head.appendChild(createEl("p", "skill-row-desc", group.description || ""));
+
+      var chips = createEl("ul", "skill-chips");
       (group.items || []).forEach(function (skill) {
-        var li = createEl("li", "skill-item");
-        li.appendChild(createEl("span", "skill-name", skill.name || ""));
-
         var rank = Math.max(1, Math.min(3, Number(skill.rank) || 2));
-        var dotsText = "";
-        for (var d = 1; d <= 3; d++) {
-          dotsText += (d <= rank ? "●" : "○") + (d < 3 ? " " : "");
-        }
-
-        var meter = createEl("span", "skill-meter");
-        meter.setAttribute("title", skill.level || "");
-        meter.appendChild(createEl("span", "skill-dots", dotsText));
-        meter.appendChild(createEl("span", "", skill.level || ""));
-        li.appendChild(meter);
-        list.appendChild(li);
+        var isCore = rank >= 3;
+        var li = createEl("li", isCore ? "skill-chip is-core" : "skill-chip");
+        li.setAttribute(
+          "title",
+          skill.level || (isCore ? "Base principal" : "Em prática constante")
+        );
+        li.appendChild(
+          createEl("span", "skill-chip-dot", isCore ? "●" : "○")
+        );
+        li.appendChild(createEl("span", "skill-chip-name", skill.name || ""));
+        chips.appendChild(li);
       });
 
-      col.appendChild(list);
-      grid.appendChild(col);
+      row.appendChild(head);
+      row.appendChild(chips);
+      grid.appendChild(row);
     });
   }
 
@@ -868,8 +971,148 @@
   }
 
   /* --------------------------------------------------------------------------
-     MODAL DE DETALHES DO PROJETO
+     MODAL DE DETALHES DO PROJETO + GALERIA DE IMAGENS DO README
      -------------------------------------------------------------------------- */
+
+  function normalizeProjectImages(images) {
+    if (!Array.isArray(images)) {
+      return [];
+    }
+    var clean = [];
+    var seen = {};
+    images.forEach(function (item) {
+      if (!item || typeof item.url !== "string") {
+        return;
+      }
+      var safeUrl = sanitizeUrl(item.url, false);
+      if (!safeUrl || seen[safeUrl]) {
+        return;
+      }
+      seen[safeUrl] = true;
+      clean.push({
+        url: safeUrl,
+        caption: typeof item.caption === "string" ? item.caption.trim() : ""
+      });
+    });
+    return clean;
+  }
+
+  function renderModalPreview(previewEl, project, images) {
+    if (!previewEl) {
+      return;
+    }
+
+    var list = normalizeProjectImages(images);
+    var urlSignature = list
+      .map(function (item) {
+        return item.url;
+      })
+      .join("|");
+
+    if (previewEl.getAttribute("data-gallery-urls") === urlSignature && urlSignature !== "") {
+      return;
+    }
+
+    previewEl.textContent = "";
+    previewEl.setAttribute("data-gallery-urls", urlSignature);
+    activeGalleryController = null;
+
+    if (list.length === 0) {
+      previewEl.appendChild(createProjectPreview(project));
+      return;
+    }
+
+    var currentIndex = 0;
+    var gallery = createEl("div", "modal-gallery");
+    var stage = createEl("div", "gallery-stage");
+    var img = document.createElement("img");
+    img.className = "gallery-img";
+    stage.appendChild(img);
+    gallery.appendChild(stage);
+
+    var bar = createEl("div", "gallery-bar");
+    var captionEl = createEl("span", "gallery-caption", "");
+    var controls = createEl("div", "gallery-controls");
+
+    var prevBtn = createEl("button", "gallery-nav-btn", "←");
+    prevBtn.type = "button";
+    prevBtn.setAttribute("aria-label", "Imagem anterior");
+
+    var counterEl = createEl("span", "gallery-counter", "");
+
+    var nextBtn = createEl("button", "gallery-nav-btn", "→");
+    nextBtn.type = "button";
+    nextBtn.setAttribute("aria-label", "Próxima imagem");
+
+    var openLink = createEl("a", "gallery-open-link", "Ampliar ↗");
+    openLink.target = "_blank";
+    openLink.rel = "noopener noreferrer";
+
+    function updateSlide() {
+      if (list.length === 0) {
+        previewEl.textContent = "";
+        previewEl.setAttribute("data-gallery-urls", "");
+        previewEl.appendChild(createProjectPreview(project));
+        activeGalleryController = null;
+        return;
+      }
+
+      if (currentIndex >= list.length) {
+        currentIndex = 0;
+      } else if (currentIndex < 0) {
+        currentIndex = list.length - 1;
+      }
+
+      var item = list[currentIndex];
+      img.src = item.url;
+      img.alt = item.caption || "Imagem do projeto " + (project.title || "");
+      captionEl.textContent = item.caption || project.title || "Prévia do projeto";
+      counterEl.textContent = String(currentIndex + 1) + " / " + String(list.length);
+      openLink.href = item.url;
+
+      var hasMultiple = list.length > 1;
+      prevBtn.hidden = !hasMultiple;
+      nextBtn.hidden = !hasMultiple;
+      counterEl.hidden = !hasMultiple;
+    }
+
+    img.addEventListener("error", function () {
+      list.splice(currentIndex, 1);
+      updateSlide();
+    });
+
+    function goPrev() {
+      if (list.length <= 1) return;
+      currentIndex = (currentIndex - 1 + list.length) % list.length;
+      updateSlide();
+    }
+
+    function goNext() {
+      if (list.length <= 1) return;
+      currentIndex = (currentIndex + 1) % list.length;
+      updateSlide();
+    }
+
+    prevBtn.addEventListener("click", goPrev);
+    nextBtn.addEventListener("click", goNext);
+
+    controls.appendChild(prevBtn);
+    controls.appendChild(counterEl);
+    controls.appendChild(nextBtn);
+    controls.appendChild(openLink);
+
+    bar.appendChild(captionEl);
+    bar.appendChild(controls);
+    gallery.appendChild(bar);
+    previewEl.appendChild(gallery);
+
+    activeGalleryController = {
+      prev: goPrev,
+      next: goNext
+    };
+
+    updateSlide();
+  }
 
   function openProjectModal(project) {
     var modal = document.getElementById("project-modal");
@@ -877,17 +1120,19 @@
       return;
     }
 
+    modalOpenToken += 1;
+    var currentToken = modalOpenToken;
     lastFocusedElement = document.activeElement;
 
     var preview = document.getElementById("modal-preview");
-    preview.textContent = "";
-    preview.appendChild(createProjectPreview(project));
+    preview.removeAttribute("data-gallery-urls");
+    renderModalPreview(preview, project, project.images || []);
 
     document.getElementById("modal-category").textContent = project.category || "Projeto";
     document.getElementById("modal-year").textContent = project.year || "";
     document.getElementById("modal-title").textContent = project.title || "";
-    document.getElementById("modal-description").textContent =
-      project.description || project.summary || "";
+    var descEl = document.getElementById("modal-description");
+    descEl.textContent = project.description || project.summary || "";
 
     var learningsList = document.getElementById("modal-learnings");
     learningsList.textContent = "";
@@ -929,9 +1174,7 @@
     modal.hidden = false;
     document.body.classList.add("modal-open");
 
-    if (project.isAutoSynced && project.repoName) {
-      loadReadmeSummary(project, document.getElementById("modal-description"));
-    }
+    loadReadmeDetails(project, preview, descEl, currentToken);
 
     var closeBtn = document.getElementById("modal-close");
     if (closeBtn) {
@@ -944,6 +1187,8 @@
     if (!modal || modal.hidden) {
       return;
     }
+    modalOpenToken += 1;
+    activeGalleryController = null;
     modal.hidden = true;
     document.body.classList.remove("modal-open");
 
@@ -968,8 +1213,15 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !modal.hidden) {
+      if (modal.hidden) {
+        return;
+      }
+      if (event.key === "Escape") {
         closeProjectModal();
+      } else if (event.key === "ArrowLeft" && activeGalleryController) {
+        activeGalleryController.prev();
+      } else if (event.key === "ArrowRight" && activeGalleryController) {
+        activeGalleryController.next();
       }
     });
   }
@@ -1134,6 +1386,8 @@
         el.classList.add("is-visible");
       });
     } else {
+      document.documentElement.classList.add("js-reveal");
+
       var revealObserver = new IntersectionObserver(
         function (entries, observer) {
           entries.forEach(function (entry) {
@@ -1143,11 +1397,16 @@
             }
           });
         },
-        { threshold: 0.08 }
+        { threshold: 0.01 }
       );
 
       revealEls.forEach(function (el) {
-        revealObserver.observe(el);
+        var rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          el.classList.add("is-visible");
+        } else {
+          revealObserver.observe(el);
+        }
       });
     }
 
@@ -1206,8 +1465,8 @@
     var arrowSpan = btn.querySelector(".btn-arrow");
     var restoreTimer = null;
 
-    function confirmCopyFeedback(defaultLabel) {
-      showToast("Link copiado para a área de transferência.");
+    function confirmCopyFeedback(defaultLabel, toastMsg) {
+      showToast(toastMsg || "Copiado para a área de transferência.");
       if (labelSpan) {
         labelSpan.textContent = "Copiado";
       }
@@ -1235,6 +1494,9 @@
       var defaultLabel = hasEmail
         ? "Copiar e-mail"
         : contact.primaryCopyLabel || "Copiar GitHub";
+      var toastMsg = hasEmail
+        ? "E-mail copiado para a área de transferência."
+        : "Link copiado para a área de transferência.";
 
       function fallbackCopy(text) {
         var area = document.createElement("textarea");
@@ -1246,7 +1508,7 @@
         area.select();
         try {
           document.execCommand("copy");
-          confirmCopyFeedback(defaultLabel);
+          confirmCopyFeedback(defaultLabel, toastMsg);
         } catch (e) {
           showToast(text);
         }
@@ -1256,7 +1518,7 @@
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(valueToCopy).then(
           function () {
-            confirmCopyFeedback(defaultLabel);
+            confirmCopyFeedback(defaultLabel, toastMsg);
           },
           function () {
             fallbackCopy(valueToCopy);
@@ -1485,24 +1747,143 @@
     return collected.join(" ");
   }
 
-  function loadReadmeSummary(project, targetEl) {
+  function resolveReadmeAssetUrl(rawSrc, downloadUrl) {
+    if (typeof rawSrc !== "string") {
+      return "";
+    }
+    var cleaned = rawSrc.trim().replace(/^<|>$/g, "");
+    if (!cleaned || cleaned.indexOf("data:") === 0 || cleaned.indexOf("#") === 0) {
+      return "";
+    }
+
+    var resolved = "";
+    try {
+      if (/^https?:\/\//i.test(cleaned)) {
+        resolved = cleaned;
+      } else if (downloadUrl) {
+        resolved = new URL(cleaned, downloadUrl).href;
+      }
+    } catch (e) {
+      return "";
+    }
+
+    // Converte links /blob/ do GitHub para raw.githubusercontent.com
+    resolved = resolved.replace(
+      /^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i,
+      "https://raw.githubusercontent.com/$1/$2/$3"
+    );
+
+    return sanitizeUrl(resolved, false);
+  }
+
+  function isBadgeOrDecorativeUrl(url) {
+    var lower = String(url || "").toLowerCase();
+    var blockedHosts = [
+      "img.shields.io",
+      "shields.io",
+      "badgen.net",
+      "komarev.com",
+      "github-readme-stats",
+      "streak-stats",
+      "activity-graph",
+      "skillicons.dev",
+      "badge.fury.io",
+      "camo.githubusercontent.com"
+    ];
+    for (var i = 0; i < blockedHosts.length; i++) {
+      if (lower.indexOf(blockedHosts[i]) !== -1) {
+        return true;
+      }
+    }
+    return lower.indexOf("/badge") !== -1;
+  }
+
+  function extractReadmeImages(markdown, downloadUrl) {
+    var text = String(markdown || "");
+    var found = [];
+    var seen = {};
+
+    function pushCandidate(rawSrc, caption) {
+      var resolved = resolveReadmeAssetUrl(rawSrc, downloadUrl);
+      if (!resolved || isBadgeOrDecorativeUrl(resolved) || seen[resolved]) {
+        return;
+      }
+      seen[resolved] = true;
+      found.push({
+        url: resolved,
+        caption: typeof caption === "string" ? caption.trim() : ""
+      });
+    }
+
+    var mdRegex = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+    var match;
+    while ((match = mdRegex.exec(text)) !== null) {
+      pushCandidate(match[2], match[1]);
+    }
+
+    var htmlRegex = /<img\b[^>]*>/gi;
+    var tagMatch;
+    while ((tagMatch = htmlRegex.exec(text)) !== null) {
+      var tag = tagMatch[0];
+      var srcMatch = tag.match(/src=["']([^"']+)["']/i);
+      if (srcMatch) {
+        var altMatch = tag.match(/alt=["']([^"']*)["']/i);
+        pushCandidate(srcMatch[1], altMatch ? altMatch[1] : "");
+      }
+    }
+
+    return found;
+  }
+
+  function loadReadmeDetails(project, previewEl, descEl, token) {
     var gh = data.github || {};
-    var username = typeof gh.username === "string" ? gh.username.trim() : "";
-    if (!username || !project.repoName || !targetEl) {
+    var defaultUser = typeof gh.username === "string" ? gh.username.trim() : "";
+    var repoName = project.repoName || extractRepoNameFromUrl(project.repoUrl);
+    if (!defaultUser || !repoName || !previewEl) {
       return;
     }
 
-    var cacheKey = username + "/" + project.repoName;
+    var cacheKey = defaultUser.toLowerCase() + "/" + repoName.toLowerCase();
+    var storageKey = "portfolio-gh-readme-v1-" + defaultUser.toLowerCase() + "-" + repoName.toLowerCase();
+    var ttlMs = 30 * 60 * 1000;
+
+    function applyDetails(details) {
+      var modal = document.getElementById("project-modal");
+      if (!details || !modal || modal.hidden || token !== modalOpenToken) {
+        return;
+      }
+      if (project.isAutoSynced && details.summary && descEl) {
+        descEl.textContent = details.summary;
+      }
+      if (Array.isArray(details.images) && details.images.length > 0) {
+        renderModalPreview(previewEl, project, details.images);
+      }
+    }
+
     if (readmeCache[cacheKey]) {
-      targetEl.textContent = readmeCache[cacheKey];
+      applyDetails(readmeCache[cacheKey]);
       return;
+    }
+
+    try {
+      var rawStored = localStorage.getItem(storageKey);
+      if (rawStored) {
+        var parsed = JSON.parse(rawStored);
+        if (parsed && Date.now() - (parsed.timestamp || 0) < ttlMs) {
+          readmeCache[cacheKey] = parsed;
+          applyDetails(parsed);
+          return;
+        }
+      }
+    } catch (e) {
+      // Ignora cache corrompido
     }
 
     var apiUrl =
       "https://api.github.com/repos/" +
-      encodeURIComponent(username) +
+      encodeURIComponent(defaultUser) +
       "/" +
-      encodeURIComponent(project.repoName) +
+      encodeURIComponent(repoName) +
       "/readme";
 
     fetch(apiUrl)
@@ -1517,16 +1898,21 @@
           return;
         }
         var decoded = decodeBase64Utf8(payload.content);
-        var summary = extractCleanReadmeSummary(decoded);
-        if (summary) {
-          readmeCache[cacheKey] = summary;
-          if (document.getElementById("modal-title").textContent === project.title) {
-            targetEl.textContent = summary;
-          }
+        var details = {
+          timestamp: Date.now(),
+          summary: extractCleanReadmeSummary(decoded),
+          images: extractReadmeImages(decoded, payload.download_url || "")
+        };
+        readmeCache[cacheKey] = details;
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(details));
+        } catch (e) {
+          // Ignora bloqueio de armazenamento
         }
+        applyDetails(details);
       })
       .catch(function () {
-        // Mantém a descrição padrão caso não tenha README ou esteja offline
+        // Mantém imagens/descrição locais caso não tenha README ou esteja offline
       });
   }
 
@@ -1669,8 +2055,8 @@
     var cacheTtlMs = 20 * 60 * 1000; // 20 minutos
 
     function applyRepos(repos, sourceLabel) {
-      var curated = Array.isArray(data.projects) ? data.projects : [];
-      activeProjects = mergeProjectsWithGitHub(curated, repos, username);
+      var baseList = getBaseProjects();
+      activeProjects = mergeProjectsWithGitHub(baseList, repos, username);
       renderProjectFilters();
       renderProjects();
 
@@ -1678,9 +2064,14 @@
         var newCount = activeProjects.filter(function (p) {
           return p.isAutoSynced;
         }).length;
+        var gh = data.github || {};
+        var modeText =
+          gh.useAutoReadmeProjects && Array.isArray(window.GITHUB_AUTO_PROJECTS)
+            ? "README automático · "
+            : "";
         var extra = newCount > 0 ? " · " + newCount + " novo(s)" : "";
         statusEl.textContent =
-          "Sincronizado com @" + username + " (" + sourceLabel + ")" + extra;
+          modeText + "Sincronizado com @" + username + " (" + sourceLabel + ")" + extra;
       }
     }
 
@@ -1789,6 +2180,7 @@
     setupMobileMenu();
     setupModal();
     setupCopyContact();
+    setupProjectsMoreToggle();
     setupSmoothAnchorScroll();
     setupScrollEffects();
     syncProjectsWithGitHub();

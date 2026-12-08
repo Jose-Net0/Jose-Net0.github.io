@@ -25,7 +25,7 @@ window.PORTFOLIO_DATA = {
     focus: "Java, Spring Boot, Python ML & Web",
     avatar: "https://avatars.githubusercontent.com/u/33164350?v=4",
     avatarFallback: "assets/avatar.svg",
-    email: ""
+    email: "netoranieri9@gmail.com"
   },
 
   socials: {
@@ -44,7 +44,8 @@ window.PORTFOLIO_DATA = {
 
   github: {
     username: "Jose-Net0",
-    showLiveRepos: true
+    showLiveRepos: true,
+    useAutoReadmeProjects: true
   },
 
   principles: [
@@ -68,34 +69,41 @@ window.PORTFOLIO_DATA = {
   skillGroups: [
     {
       category: "Back-end & Engenharia",
-      description: "Desenvolvimento de APIs, persistência relacional e modelagem orientada a objetos.",
+      description: "Desenvolvimento de APIs em camadas, persistência relacional e modelagem orientada a objetos.",
       items: [
-        { name: "Java 21", level: "Confortável", rank: 3 },
-        { name: "Spring Boot 3.5 & JPA", level: "Praticando", rank: 2 },
-        { name: "APIs RESTful & Swagger", level: "Praticando", rank: 2 },
-        { name: "SQL (MySQL / H2)", level: "Praticando", rank: 2 },
-        { name: "POO & Arquitetura", level: "Confortável", rank: 3 }
+        { name: "Java 21", level: "Base principal", rank: 3 },
+        { name: "POO & Arquitetura", level: "Base principal", rank: 3 },
+        { name: "Spring Boot 3.5", level: "Em prática", rank: 2 },
+        { name: "Spring Data JPA", level: "Em prática", rank: 2 },
+        { name: "APIs RESTful", level: "Em prática", rank: 2 },
+        { name: "Swagger / OpenAPI", level: "Em prática", rank: 2 },
+        { name: "SQL (MySQL / H2)", level: "Em prática", rank: 2 }
       ]
     },
     {
       category: "Dados, IA & Algoritmos",
-      description: "Análise de dados, aprendizado supervisionado e estruturas clássicas.",
+      description: "Análise de dados, aprendizado supervisionado e estruturas clássicas de dados.",
       items: [
-        { name: "Python", level: "Praticando", rank: 2 },
-        { name: "Pandas, NumPy & Matplotlib", level: "Praticando", rank: 2 },
-        { name: "Scikit-Learn & ML", level: "Praticando", rank: 2 },
-        { name: "C / C++ (Estruturas de Dados)", level: "Confortável", rank: 3 },
-        { name: "Lógica / Beecrowd", level: "Confortável", rank: 3 }
+        { name: "C / C++", level: "Base principal", rank: 3 },
+        { name: "Estruturas de Dados", level: "Base principal", rank: 3 },
+        { name: "Lógica (Beecrowd)", level: "Base principal", rank: 3 },
+        { name: "Python", level: "Em prática", rank: 2 },
+        { name: "Scikit-Learn", level: "Em prática", rank: 2 },
+        { name: "Pandas & NumPy", level: "Em prática", rank: 2 },
+        { name: "Matplotlib & Jupyter", level: "Em prática", rank: 2 }
       ]
     },
     {
       category: "Front-end & Ferramentas",
-      description: "Interfaces web, controle de versão e ambiente de desenvolvimento.",
+      description: "Interfaces web responsivas, versionamento e ambiente diário de desenvolvimento.",
       items: [
-        { name: "HTML5 & CSS3", level: "Confortável", rank: 3 },
-        { name: "JavaScript", level: "Praticando", rank: 2 },
-        { name: "Git, GitHub & Pages", level: "Confortável", rank: 3 },
-        { name: "Maven, VS Code & NetBeans", level: "Confortável", rank: 3 }
+        { name: "HTML5", level: "Base principal", rank: 3 },
+        { name: "CSS3", level: "Base principal", rank: 3 },
+        { name: "Git & GitHub", level: "Base principal", rank: 3 },
+        { name: "GitHub Pages", level: "Base principal", rank: 3 },
+        { name: "Maven", level: "Base principal", rank: 3 },
+        { name: "VS Code & NetBeans", level: "Base principal", rank: 3 },
+        { name: "JavaScript (ES6+)", level: "Em prática", rank: 2 }
       ]
     }
   ],
@@ -118,6 +126,36 @@ window.PORTFOLIO_DATA = {
       tags: ["Java 21", "Spring Boot 3.5", "Spring Data JPA", "JWT / BCrypt", "Swagger", "MySQL / H2"],
       shape: "grid",
       image: "",
+      images: [
+        {
+          url: "https://raw.githubusercontent.com/Jose-Net0/Projeto-Biblioteca/main/docs/images/01-login.png",
+          caption: "Tela de Login do Bibliotecar"
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jose-Net0/Projeto-Biblioteca/main/docs/images/02-dashboard.png",
+          caption: "Visão Geral do Bibliotecar"
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jose-Net0/Projeto-Biblioteca/main/docs/images/03-balcao-emprestimo.png",
+          caption: "Balcão de Empréstimo"
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jose-Net0/Projeto-Biblioteca/main/docs/images/04-devolucoes-multas.png",
+          caption: "Devoluções e Multas"
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jose-Net0/Projeto-Biblioteca/main/docs/images/05-acervo-livros.png",
+          caption: "Acervo de Livros"
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jose-Net0/Projeto-Biblioteca/main/docs/images/06-relatorios-gerenciais.png",
+          caption: "Relatórios Gerenciais"
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jose-Net0/Projeto-Biblioteca/main/docs/images/07-portal-aluno.png",
+          caption: "Portal do Aluno"
+        }
+      ],
       repoUrl: "https://github.com/Jose-Net0/Projeto-Biblioteca",
       demoUrl: ""
     },
@@ -138,6 +176,24 @@ window.PORTFOLIO_DATA = {
       tags: ["Python", "Scikit-Learn", "Pandas", "NumPy", "Matplotlib", "JupyterLab"],
       shape: "prism",
       image: "",
+      images: [
+        {
+          url: "https://raw.githubusercontent.com/Jose-Net0/California-Housing-ML/main/images/01_distribuicoes_atributos.png",
+          caption: "Distribuição dos atributos numéricos"
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jose-Net0/California-Housing-ML/main/images/02_mapa_geografico_precos.png",
+          caption: "Valor mediano dos imóveis por localização"
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jose-Net0/California-Housing-ML/main/images/03_matriz_correlacoes.png",
+          caption: "Matriz de dispersão dos principais atributos"
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jose-Net0/California-Housing-ML/main/images/04_analise_residuos.png",
+          caption: "Análise de resíduos fora da amostra"
+        }
+      ],
       repoUrl: "https://github.com/Jose-Net0/California-Housing-ML",
       demoUrl: ""
     },

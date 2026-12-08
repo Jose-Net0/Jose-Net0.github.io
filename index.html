@@ -33,6 +33,7 @@
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js" defer></script>
+  <script src="js/github-auto.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -51,10 +52,10 @@
       <a href="#inicio" class="brand" id="nav-brand">JOSÉ NETO</a>
 
       <nav class="nav-desktop" aria-label="Navegação principal">
-        <a href="#projetos" class="nav-link">Projetos</a>
         <a href="#sobre" class="nav-link">Sobre</a>
-        <a href="#habilidades" class="nav-link">Stack</a>
         <a href="#jornada" class="nav-link">Trajetória</a>
+        <a href="#habilidades" class="nav-link">Stack</a>
+        <a href="#projetos" class="nav-link">Projetos</a>
         <a href="#contato" class="nav-link">Contato</a>
       </nav>
 
@@ -99,10 +100,10 @@
     <!-- Drawer mobile -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="container mobile-nav" aria-label="Navegação mobile">
-        <a href="#projetos" class="mobile-nav-link">Projetos →</a>
         <a href="#sobre" class="mobile-nav-link">Sobre →</a>
-        <a href="#habilidades" class="mobile-nav-link">Stack →</a>
         <a href="#jornada" class="mobile-nav-link">Trajetória →</a>
+        <a href="#habilidades" class="mobile-nav-link">Stack →</a>
+        <a href="#projetos" class="mobile-nav-link">Projetos →</a>
         <a href="#contato" class="mobile-nav-link">Contato →</a>
       </nav>
     </div>
@@ -154,18 +155,94 @@
       </div>
     </section>
 
+    <!-- Sobre -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-top reveal">
+          <div class="section-heading">
+            <span class="section-index">01</span>
+            <h2 class="section-title">Sobre &amp; formação</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <figure class="about-figure reveal">
+            <img
+              id="about-avatar"
+              class="about-avatar"
+              src="assets/avatar.svg"
+              alt="Foto de perfil de José Neto"
+              width="320"
+              height="320"
+            >
+            <figcaption class="about-caption">
+              IFTM · Licenciatura em Computação · Bolsista PIBID
+            </figcaption>
+          </figure>
+
+          <div class="about-content reveal">
+            <div class="about-bio" id="about-bio"></div>
+            <div class="principles-grid" id="principles-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trajetória -->
+    <section class="section" id="jornada">
+      <div class="container">
+        <div class="section-top reveal">
+          <div class="section-heading">
+            <span class="section-index">02</span>
+            <h2 class="section-title">Trajetória acadêmica &amp; técnica</h2>
+          </div>
+        </div>
+
+        <div class="timeline-grid" id="journey-timeline"></div>
+      </div>
+    </section>
+
+    <!-- Stack / Habilidades -->
+    <section class="section" id="habilidades">
+      <div class="container">
+        <div class="section-top reveal">
+          <div class="section-heading">
+            <span class="section-index">03</span>
+            <h2 class="section-title">Stack &amp; domínio</h2>
+          </div>
+          <p class="section-note">
+            ● Base principal · ○ Em prática constante
+          </p>
+        </div>
+
+        <div class="skills-matrix" id="skills-grid"></div>
+      </div>
+    </section>
+
     <!-- Projetos (Índice Interativo) -->
     <section class="section" id="projetos">
       <div class="container">
         <div class="section-top reveal">
           <div class="section-heading">
-            <span class="section-index">01</span>
+            <span class="section-index">04</span>
             <h2 class="section-title">Projetos no GitHub</h2>
           </div>
           <div class="filter-bar" id="project-filters" role="group" aria-label="Filtrar projetos por categoria"></div>
         </div>
 
         <div class="projects-list" id="projects-list"></div>
+
+        <div class="projects-more-wrap" id="projects-more-wrap" hidden>
+          <button
+            type="button"
+            class="projects-more-btn"
+            id="projects-more-btn"
+            aria-expanded="false"
+          >
+            <span id="projects-more-label">Mostrar mais</span>
+            <span class="projects-more-arrow" id="projects-more-arrow" aria-hidden="true">↓</span>
+          </button>
+        </div>
 
         <!-- Barra de sincronização híbrida com a API do GitHub -->
         <div class="github-sync-bar reveal" id="github-sync-bar">
@@ -197,70 +274,6 @@
       </div>
     </section>
 
-    <!-- Sobre -->
-    <section class="section" id="sobre">
-      <div class="container">
-        <div class="section-top reveal">
-          <div class="section-heading">
-            <span class="section-index">02</span>
-            <h2 class="section-title">Sobre &amp; formação</h2>
-          </div>
-        </div>
-
-        <div class="about-grid">
-          <figure class="about-figure reveal">
-            <img
-              id="about-avatar"
-              class="about-avatar"
-              src="assets/avatar.svg"
-              alt="Foto de perfil de José Neto"
-              width="320"
-              height="320"
-            >
-            <figcaption class="about-caption">
-              IFTM · Licenciatura em Computação · Bolsista PIBID
-            </figcaption>
-          </figure>
-
-          <div class="about-content reveal">
-            <div class="about-bio" id="about-bio"></div>
-            <div class="principles-grid" id="principles-list"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stack / Habilidades -->
-    <section class="section" id="habilidades">
-      <div class="container">
-        <div class="section-top reveal">
-          <div class="section-heading">
-            <span class="section-index">03</span>
-            <h2 class="section-title">Stack &amp; domínio</h2>
-          </div>
-          <p class="section-note">
-            Indicador objetivo: ● ● ● Confortável · ● ● ○ Praticando · ● ○ ○ Explorando
-          </p>
-        </div>
-
-        <div class="skills-matrix" id="skills-grid"></div>
-      </div>
-    </section>
-
-    <!-- Trajetória -->
-    <section class="section" id="jornada">
-      <div class="container">
-        <div class="section-top reveal">
-          <div class="section-heading">
-            <span class="section-index">04</span>
-            <h2 class="section-title">Trajetória acadêmica &amp; técnica</h2>
-          </div>
-        </div>
-
-        <div class="timeline-grid" id="journey-timeline"></div>
-      </div>
-    </section>
-
     <!-- Contato -->
     <section class="section" id="contato">
       <div class="container">
@@ -276,14 +289,27 @@
           </div>
 
           <div class="contact-bar">
-            <code class="contact-email" id="contact-email-display">github.com/Jose-Net0</code>
+            <div class="contact-identity">
+              <span class="meta-key" id="contact-channel-label">E-MAIL</span>
+              <a
+                href="mailto:netoranieri9@gmail.com?subject=Contato%20pelo%20Portf%C3%B3lio"
+                class="contact-email"
+                id="contact-email-display"
+              >netoranieri9@gmail.com</a>
+            </div>
             <div class="contact-actions">
               <button type="button" class="btn btn-primary" id="copy-contact-btn">
-                <span>Copiar GitHub</span>
+                <span>Copiar e-mail</span>
                 <span class="btn-arrow" aria-hidden="true">❐</span>
               </button>
-              <a href="https://github.com/Jose-Net0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="primary-contact-btn">
-                <span>Abrir GitHub</span>
+              <a
+                href="https://www.linkedin.com/in/joseneto-ti/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+                id="primary-contact-btn"
+              >
+                <span>Falar no LinkedIn</span>
                 <span class="btn-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
