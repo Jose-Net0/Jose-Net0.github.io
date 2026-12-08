@@ -6,6 +6,21 @@ O objetivo da página é apresentar meu trabalho de forma direta e objetiva para
 
 ---
 
+## Prévia visual
+
+### Início & fundo cinético (tema escuro)
+![Tela inicial do portfólio no tema escuro](png_readme/01-inicio-tema-escuro.png)
+
+### Stack & domínio
+![Seção Stack e domínio com chips organizados por área](png_readme/02-stack-e-dominio.png)
+
+### Projetos no GitHub — Tema escuro e Tema claro invertido
+![Vitrine de projetos no tema escuro com filtros e sincronização GitHub](png_readme/03-projetos-tema-escuro.png)
+
+![Vitrine de projetos no tema claro com inversão completa de polaridade](png_readme/04-projetos-tema-claro.png)
+
+---
+
 ## O que foi utilizado no projeto
 
 ### 1. Estrutura e Acessibilidade (`HTML5`)
@@ -56,6 +71,7 @@ Jose-Net0.github.io/
 └── assets/
     ├── avatar.svg          # Fallback geométrico para a imagem de perfil
     └── favicon.svg         # Ícone monocromático ("P") do site
+└── png_readme/             # Capturas de tela utilizadas na prévia deste README
 ```
 
 ---
