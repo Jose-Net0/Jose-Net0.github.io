@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * LÓGICA PRINCIPAL E MOTOR CINÉTICO INVERTÍVEL — PORTFÓLIO JOSÉ NETO
+ * LÓGICA PRINCIPAL E MOTOR CINÉTICO INVERTÍVEL — PORTFÓLIO JOSÉ RANIERI
  * ============================================================================
  */
 
@@ -540,7 +540,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     HIDRATAÇÃO DOS DADOS REAIS DE JOSÉ NETO
+     HIDRATAÇÃO DOS DADOS REAIS DE JOSÉ RANIERI
      -------------------------------------------------------------------------- */
 
   function renderProfileAndContact() {
@@ -560,7 +560,7 @@
       "hero-accent": profile.displayAccent,
       "hero-tail": profile.displayTail,
       "hero-name-inline":
-        (profile.name || "José Neto") +
+        (profile.name || "José Ranieri") +
         (profile.handle ? " · " + profile.handle : ""),
       "hero-summary": profile.summary
     };
@@ -579,7 +579,7 @@
         avatarEl.src = profile.avatarFallback || "assets/avatar.svg";
       };
       avatarEl.src = profile.avatar;
-      avatarEl.alt = "Foto de perfil de " + (profile.name || "José Neto");
+      avatarEl.alt = "Foto de perfil de " + (profile.name || "José Ranieri");
     }
 
     var bioEl = document.getElementById("about-bio");
@@ -712,7 +712,7 @@
         "© " +
         new Date().getFullYear() +
         " " +
-        (profile.name || "José Neto") +
+        (profile.name || "José Ranieri") +
         (profile.handle ? " (" + profile.handle + ")" : "");
     }
   }

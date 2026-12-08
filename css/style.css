@@ -6,6 +6,7 @@
 [data-theme="dark"] {
   --bg: #050505;
   --panel-bg: rgba(5, 5, 5, 0.68);
+  --hero-panel-bg: rgba(5, 5, 5, 0.56);
   --panel-blur: blur(6px);
   --surface-solid: #0b0b0b;
   --surface-header: rgba(5, 5, 5, 0.82);
@@ -33,6 +34,7 @@
 [data-theme="light"] {
   --bg: #f6f6f3;
   --panel-bg: rgba(246, 246, 243, 0.72);
+  --hero-panel-bg: rgba(246, 246, 243, 0.62);
   --surface-solid: #ffffff;
   --surface-header: rgba(246, 246, 243, 0.84);
 
@@ -329,6 +331,15 @@ main,
   padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(4rem, 7vw, 6rem);
   border-bottom: 1px solid var(--rule);
   background: transparent;
+}
+
+.hero-section .container {
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--hero-panel-bg);
+  backdrop-filter: var(--panel-blur);
+  -webkit-backdrop-filter: var(--panel-blur);
 }
 
 .hero-meta-bar {

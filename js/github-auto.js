@@ -127,7 +127,7 @@ window.GITHUB_AUTO_PROJECTS = [
     "id": "auto-jose-net0.github.io",
     "repoName": "Jose-Net0.github.io",
     "year": "2026",
-    "title": "Portfólio Pessoal — José Neto (@Jose-Net0)",
+    "title": "Meu Portfólio Pessoal",
     "category": "Front-end",
     "summary": "Site de portfólio desenvolvido para centralizar minha trajetória acadêmica e técnica em Licenciatura em Computação (IFTM — Uberlândia/MG), atuação como bolsista PIBID…",
     "description": "Site de portfólio desenvolvido para centralizar minha trajetória acadêmica e técnica em Licenciatura em Computação (IFTM — Uberlândia/MG), atuação como bolsista PIBID, habilidades e projetos práticos em desenvolvimento de software, ciência de dados e web. O objetivo da página é apresentar meu trabalho de forma direta e objetiva para recrutadores, professores e visitantes, reunindo tanto projetos detalhados manualmente quanto…",

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * DADOS DO PORTFÓLIO — JOSÉ NETO (@Jose-Net0)
+ * DADOS DO PORTFÓLIO — JOSÉ RANIERI (@Jose-Net0)
  * ============================================================================
  * Estrutura pessoal baseada no perfil e repositórios públicos em:
  * https://github.com/Jose-Net0
@@ -9,12 +9,12 @@
 
 window.PORTFOLIO_DATA = {
   profile: {
-    brand: "JOSÉ NETO",
-    name: "José Neto",
+    brand: "JOSÉ RANIERI",
+    name: "José Ranieri",
     handle: "@Jose-Net0",
-    displayLead: "Engenharia de software",
-    displayAccent: "do back-end",
-    displayTail: "aos dados e à web.",
+    displayLead: "Um espaço para",
+    displayAccent: "compartilhar",
+    displayTail: "o que venho construindo.",
     summary:
       "Estudante de Licenciatura em Computação no IFTM (Uberlândia/MG) e bolsista PIBID. Desenvolvo APIs em Java & Spring Boot, pipelines de Machine Learning em Python e interfaces web responsivas.",
     bio: [
