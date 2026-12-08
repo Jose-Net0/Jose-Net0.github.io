@@ -1,4 +1,4 @@
-# Portfólio Pessoal — José Neto (`@Jose-Net0`)
+# Meu Portfólio Pessoal
 
 Site de portfólio desenvolvido para centralizar minha trajetória acadêmica e técnica em **Licenciatura em Computação (IFTM — Uberlândia/MG)**, atuação como **bolsista PIBID**, habilidades e projetos práticos em desenvolvimento de software, ciência de dados e web.
 
