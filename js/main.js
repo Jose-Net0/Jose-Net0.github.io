@@ -1096,6 +1096,38 @@
     prevBtn.addEventListener("click", goPrev);
     nextBtn.addEventListener("click", goNext);
 
+    // Suporte a gesto de arrastar (swipe) na galeria em telas de toque
+    var touchStartX = 0;
+    var touchStartY = 0;
+    stage.addEventListener(
+      "touchstart",
+      function (event) {
+        if (event.touches && event.touches.length === 1) {
+          touchStartX = event.touches[0].clientX;
+          touchStartY = event.touches[0].clientY;
+        }
+      },
+      { passive: true }
+    );
+    stage.addEventListener(
+      "touchend",
+      function (event) {
+        if (!event.changedTouches || event.changedTouches.length !== 1 || list.length <= 1) {
+          return;
+        }
+        var dx = event.changedTouches[0].clientX - touchStartX;
+        var dy = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) {
+            goNext();
+          } else {
+            goPrev();
+          }
+        }
+      },
+      { passive: true }
+    );
+
     controls.appendChild(prevBtn);
     controls.appendChild(counterEl);
     controls.appendChild(nextBtn);
