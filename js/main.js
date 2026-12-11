@@ -8,16 +8,91 @@
   "use strict";
 
   var data = window.PORTFOLIO_DATA || {};
+  function getProjectRepoKey(project) {
+    if (!project) return "";
+    if (project.repoName) {
+      return String(project.repoName).trim().toLowerCase();
+    }
+    var url = typeof project.repoUrl === "string" ? project.repoUrl : "";
+    var match = url.match(/github\.com\/[^/]+\/([^/?#]+)/i);
+    return match ? match[1].replace(/\.git$/i, "").toLowerCase() : "";
+  }
+
+  function isExcludedPortfolioRepo(project) {
+    var gh = data.github || {};
+    var username = typeof gh.username === "string" ? gh.username.trim().toLowerCase() : "";
+    if (!username) return false;
+    var key = getProjectRepoKey(project);
+    return key === username || key === username + ".github.io";
+  }
+
+  function projectIsFeatured(project) {
+    if (!project) return false;
+    if (project.featured) return true;
+    var gh = data.github || {};
+    var featuredList = Array.isArray(gh.featuredRepos) ? gh.featuredRepos : [];
+    var key = getProjectRepoKey(project);
+    return featuredList.some(function (item) {
+      return String(item).trim().toLowerCase() === key;
+    });
+  }
+
+  function projectHasPhotos(project) {
+    if (!project) return false;
+    if (Array.isArray(project.images) && project.images.length > 0) {
+      return true;
+    }
+    return typeof project.image === "string" && project.image.trim() !== "";
+  }
+
+  function sortProjectsByPriority(list) {
+    var gh = data.github || {};
+    var orderList = Array.isArray(gh.priorityOrder)
+      ? gh.priorityOrder.map(function (name) {
+          return String(name).trim().toLowerCase();
+        })
+      : [];
+
+    return list
+      .filter(function (project) {
+        return !isExcludedPortfolioRepo(project);
+      })
+      .slice()
+      .sort(function (a, b) {
+        var featA = projectIsFeatured(a) ? 0 : 1;
+        var featB = projectIsFeatured(b) ? 0 : 1;
+        if (featA !== featB) return featA - featB;
+
+        var keyA = getProjectRepoKey(a);
+        var keyB = getProjectRepoKey(b);
+        var idxA = orderList.indexOf(keyA);
+        var idxB = orderList.indexOf(keyB);
+
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+        if (idxA !== -1) return -1;
+        if (idxB !== -1) return 1;
+
+        var starDiff = (b.stars || 0) - (a.stars || 0);
+        if (starDiff !== 0) return starDiff;
+        return String(b.updatedAt || b.pushedAt || "").localeCompare(
+          String(a.updatedAt || a.pushedAt || "")
+        );
+      });
+  }
+
   function getBaseProjects() {
     var gh = data.github || {};
+    var base;
     if (
       gh.useAutoReadmeProjects &&
       Array.isArray(window.GITHUB_AUTO_PROJECTS) &&
       window.GITHUB_AUTO_PROJECTS.length > 0
     ) {
-      return window.GITHUB_AUTO_PROJECTS.slice();
+      base = window.GITHUB_AUTO_PROJECTS.slice();
+    } else {
+      base = Array.isArray(data.projects) ? data.projects.slice() : [];
     }
-    return Array.isArray(data.projects) ? data.projects.slice() : [];
+    return sortProjectsByPriority(base);
   }
   var activeProjects = getBaseProjects();
   var activeCategory = "Todos";
@@ -717,6 +792,8 @@
     }
   }
 
+  var FEATURED_FILTER_LABEL = "Projetos Principais";
+  var PHOTOS_FILTER_LABEL = "Projetos com Fotos";
   var DEMO_FILTER_LABEL = "Demo Online";
 
   function projectHasDemo(project) {
@@ -732,21 +809,41 @@
 
     var counts = { Todos: projects.length };
     var categories = ["Todos"];
+    var techCategories = [];
+    var featuredCount = 0;
+    var photosCount = 0;
     var demoCount = 0;
 
     projects.forEach(function (project) {
+      if (projectIsFeatured(project)) {
+        featuredCount += 1;
+      }
       if (project.category) {
         if (!counts[project.category]) {
           counts[project.category] = 0;
-          categories.push(project.category);
+          techCategories.push(project.category);
         }
         counts[project.category] += 1;
+      }
+      if (projectHasPhotos(project)) {
+        photosCount += 1;
       }
       if (projectHasDemo(project)) {
         demoCount += 1;
       }
     });
 
+    if (featuredCount > 0) {
+      counts[FEATURED_FILTER_LABEL] = featuredCount;
+      categories.push(FEATURED_FILTER_LABEL);
+    }
+    techCategories.forEach(function (cat) {
+      categories.push(cat);
+    });
+    if (photosCount > 0) {
+      counts[PHOTOS_FILTER_LABEL] = photosCount;
+      categories.push(PHOTOS_FILTER_LABEL);
+    }
     if (demoCount > 0) {
       counts[DEMO_FILTER_LABEL] = demoCount;
       categories.push(DEMO_FILTER_LABEL);
@@ -782,11 +879,15 @@
     var filtered =
       activeCategory === "Todos"
         ? projects
-        : activeCategory === DEMO_FILTER_LABEL
-          ? projects.filter(projectHasDemo)
-          : projects.filter(function (project) {
-              return project.category === activeCategory;
-            });
+        : activeCategory === FEATURED_FILTER_LABEL
+          ? projects.filter(projectIsFeatured)
+          : activeCategory === PHOTOS_FILTER_LABEL
+            ? projects.filter(projectHasPhotos)
+            : activeCategory === DEMO_FILTER_LABEL
+              ? projects.filter(projectHasDemo)
+              : projects.filter(function (project) {
+                  return project.category === activeCategory;
+                });
 
     var visibleProjects = showAllProjects
       ? filtered
@@ -858,6 +959,9 @@
           (project.category || "Projeto") + (project.year ? " · " + project.year : "")
         )
       );
+      if (projectIsFeatured(project)) {
+        liveMeta.appendChild(createEl("span", "live-badge", "Principal"));
+      }
       if (project.stars > 0) {
         liveMeta.appendChild(createEl("span", "live-badge", "★ " + String(project.stars)));
       }
@@ -1884,6 +1988,10 @@
         descEl.textContent = details.summary;
       }
       if (Array.isArray(details.images) && details.images.length > 0) {
+        if (!Array.isArray(project.images) || project.images.length === 0) {
+          project.images = details.images;
+          renderProjectFilters();
+        }
         renderModalPreview(previewEl, project, details.images);
       }
     }
@@ -1997,7 +2105,11 @@
           })
         : [];
 
-      if (lowerName === username.toLowerCase() || usedKeys[lowerName]) {
+      if (
+        lowerName === username.toLowerCase() ||
+        lowerName === (username + ".github.io").toLowerCase() ||
+        usedKeys[lowerName]
+      ) {
         return;
       }
       if (topics.indexOf("ocultar") !== -1) {
@@ -2054,7 +2166,7 @@
       });
     });
 
-    return discovered.concat(mergedCurated);
+    return sortProjectsByPriority(mergedCurated.concat(discovered));
   }
 
   function syncProjectsWithGitHub() {

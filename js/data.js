@@ -45,7 +45,16 @@ window.PORTFOLIO_DATA = {
   github: {
     username: "Jose-Net0",
     showLiveRepos: true,
-    useAutoReadmeProjects: true
+    useAutoReadmeProjects: true,
+    featuredRepos: ["Projeto-Biblioteca", "California-Housing-ML", "sistemas"],
+    priorityOrder: [
+      "Projeto-Biblioteca",
+      "California-Housing-ML",
+      "sistemas",
+      "Java",
+      "C",
+      "estudos-alan-turing-notebooklm"
+    ]
   },
 
   principles: [

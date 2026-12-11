@@ -8,8 +8,8 @@
 
 window.GITHUB_AUTO_META = {
   "username": "Jose-Net0",
-  "generatedAt": "2026-12-08T19:03:28Z",
-  "count": 7
+  "generatedAt": "2026-12-11T11:05:57Z",
+  "count": 6
 };
 
 window.GITHUB_AUTO_PROJECTS = [
@@ -68,87 +68,9 @@ window.GITHUB_AUTO_PROJECTS = [
     "repoUrl": "https://github.com/Jose-Net0/Projeto-Biblioteca",
     "demoUrl": "",
     "stars": 1,
-    "isReadmeAuto": true
-  },
-  {
-    "id": "auto-c",
-    "repoName": "C",
-    "year": "2025–2026",
-    "title": "Algoritmos e Estruturas de Dados em C / C++",
-    "category": "Algoritmos",
-    "summary": "Repositório contendo implementações clássicas de Estruturas de Dados (Pilha e Fila implementadas manualmente com struct e vetores estáticos) e exercícios de lógica de…",
-    "description": "Repositório contendo implementações clássicas de Estruturas de Dados (Pilha e Fila implementadas manualmente com struct e vetores estáticos) e exercícios de lógica de programação desenvolvidos durante a graduação em Licenciatura em Computação (IFTM).",
-    "learnings": [
-      "Repositório mantido em @Jose-Net0 com documentação e histórico de commits no GitHub.",
-      "Implementação centrada em C++.",
-      "Tecnologias identificadas no projeto: C++, Pilha (LIFO), Fila (FIFO)."
-    ],
-    "tags": [
-      "C++",
-      "Pilha (LIFO)",
-      "Fila (FIFO)"
-    ],
-    "shape": "orbit",
-    "image": "",
-    "images": [],
-    "repoUrl": "https://github.com/Jose-Net0/C",
-    "demoUrl": "",
-    "stars": 0,
-    "isReadmeAuto": true
-  },
-  {
-    "id": "auto-sistemas",
-    "repoName": "sistemas",
-    "year": "2024–2026",
-    "title": "Fundamentos de Desenvolvimento Web — HTML5, CSS3 e JavaScript",
-    "category": "Front-end",
-    "summary": "Repositório contendo estudos e atividades práticas em HTML aplicadas durante a faculdade, com foco nos fundamentos da construção de páginas web.",
-    "description": "Repositório reunindo projetos práticos, recriações de interfaces e páginas institucionais desenvolvidas durante a graduação em Licenciatura em Computação (IFTM).",
-    "learnings": [
-      "Repositório mantido em @Jose-Net0 com documentação e histórico de commits no GitHub.",
-      "Implementação centrada em HTML.",
-      "Tecnologias identificadas no projeto: HTML5, CSS3, JavaScript, GitHub Pages."
-    ],
-    "tags": [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "GitHub Pages"
-    ],
-    "shape": "axis",
-    "image": "",
-    "images": [],
-    "repoUrl": "https://github.com/Jose-Net0/sistemas",
-    "demoUrl": "https://jose-net0.github.io/sistemas/",
-    "stars": 0,
-    "isReadmeAuto": true
-  },
-  {
-    "id": "auto-jose-net0.github.io",
-    "repoName": "Jose-Net0.github.io",
-    "year": "2026",
-    "title": "Meu Portfólio Pessoal",
-    "category": "Front-end",
-    "summary": "Site de portfólio desenvolvido para centralizar minha trajetória acadêmica e técnica em Licenciatura em Computação (IFTM — Uberlândia/MG), atuação como bolsista PIBID…",
-    "description": "Site de portfólio desenvolvido para centralizar minha trajetória acadêmica e técnica em Licenciatura em Computação (IFTM — Uberlândia/MG), atuação como bolsista PIBID, habilidades e projetos práticos em desenvolvimento de software, ciência de dados e web. O objetivo da página é apresentar meu trabalho de forma direta e objetiva para recrutadores, professores e visitantes, reunindo tanto projetos detalhados manualmente quanto…",
-    "learnings": [
-      "Marcação semântica separando cabeçalho fixo, conteúdo principal, seções navegáveis, rodapé e janela modal (role=\"dialog\", aria-modal=\"true\").",
-      "Integração híbrida com a GitHub REST API:.",
-      "Arquitetura 100% estática: construído sem frameworks ou etapa de build, pronto para execução direta no navegador e hospedagem no GitHub Pages."
-    ],
-    "tags": [
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "GitHub Pages"
-    ],
-    "shape": "axis",
-    "image": "",
-    "images": [],
-    "repoUrl": "https://github.com/Jose-Net0/Jose-Net0.github.io",
-    "demoUrl": "https://jose-net0.github.io/",
-    "stars": 0,
-    "isReadmeAuto": true
+    "featured": true,
+    "isReadmeAuto": true,
+    "pushedAt": "2026-12-08T02:11:17Z"
   },
   {
     "id": "auto-california-housing-ml",
@@ -193,31 +115,50 @@ window.GITHUB_AUTO_PROJECTS = [
     "repoUrl": "https://github.com/Jose-Net0/California-Housing-ML",
     "demoUrl": "",
     "stars": 0,
-    "isReadmeAuto": true
+    "featured": true,
+    "isReadmeAuto": true,
+    "pushedAt": "2026-12-08T02:20:26Z"
   },
   {
-    "id": "auto-estudos-alan-turing-notebooklm",
-    "repoName": "estudos-alan-turing-notebooklm",
-    "year": "2026",
-    "title": "Estudos Alan Turing NotebookLM",
-    "category": "Dados & IA",
-    "summary": "Caderno temático sobre Alan Turing, sua história, contribuições para a computação e influência no desenvolvimento da Inteligência Artificial, desenvolvido com o auxílio do…",
-    "description": "O tema escolhido para este caderno temático é Alan Turing e sua contribuição para a Computação e a Inteligência Artificial. A escolha surgiu principalmente da minha curiosidade em conhecer melhor a história de Turing e entender como suas ideias e trabalhos contribuíram para a evolução da computação e influenciaram o desenvolvimento da Inteligência Artificial. Além de conhecer sua trajetória, o objetivo é compreender como…",
+    "id": "auto-sistemas",
+    "repoName": "sistemas",
+    "year": "2024–2026",
+    "title": "Vitrine de Desenvolvimento Web",
+    "category": "Front-end",
+    "summary": "Repositório contendo estudos e atividades práticas em HTML aplicadas durante a faculdade, com foco nos fundamentos da construção de páginas web.",
+    "description": "Repositório reunindo projetos práticos, recriações de interfaces e páginas institucionais desenvolvidas durante a graduação em Licenciatura em Computação (IFTM).",
     "learnings": [
-      "Conhecer a história e a trajetória acadêmica e profissional de Alan Turing.",
-      "Compreender suas principais contribuições para a área da Computação.",
-      "Entender a relação de Turing com os primeiros estudos sobre Inteligência Artificial."
+      "Repositório mantido em @Jose-Net0 com documentação e histórico de commits no GitHub.",
+      "Implementação centrada em HTML.",
+      "Tecnologias identificadas no projeto: HTML5, CSS3, GitHub Pages."
     ],
     "tags": [
-      "NotebookLM"
+      "HTML5",
+      "CSS3",
+      "GitHub Pages"
     ],
-    "shape": "prism",
+    "shape": "axis",
     "image": "",
-    "images": [],
-    "repoUrl": "https://github.com/Jose-Net0/estudos-alan-turing-notebooklm",
-    "demoUrl": "",
+    "images": [
+      {
+        "url": "https://raw.githubusercontent.com/Jose-Net0/sistemas/main/vitrine/assets/01-inicio-tema-escuro.jpg",
+        "caption": "Vitrine em tema escuro"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Jose-Net0/sistemas/main/vitrine/assets/02-inicio-tema-claro.jpg",
+        "caption": "Vitrine em tema claro"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Jose-Net0/sistemas/main/vitrine/assets/03-projetos-publicados.jpg",
+        "caption": "Lista interativa de projetos publicados na vitrine"
+      }
+    ],
+    "repoUrl": "https://github.com/Jose-Net0/sistemas",
+    "demoUrl": "https://jose-net0.github.io/sistemas/",
     "stars": 0,
-    "isReadmeAuto": true
+    "featured": true,
+    "isReadmeAuto": true,
+    "pushedAt": "2026-12-11T10:57:10Z"
   },
   {
     "id": "auto-java",
@@ -242,6 +183,62 @@ window.GITHUB_AUTO_PROJECTS = [
     "repoUrl": "https://github.com/Jose-Net0/Java",
     "demoUrl": "",
     "stars": 0,
-    "isReadmeAuto": true
+    "featured": false,
+    "isReadmeAuto": true,
+    "pushedAt": "2026-12-04T18:28:20Z"
+  },
+  {
+    "id": "auto-c",
+    "repoName": "C",
+    "year": "2025–2026",
+    "title": "Algoritmos e Estruturas de Dados em C / C++",
+    "category": "Algoritmos",
+    "summary": "Repositório contendo implementações clássicas de Estruturas de Dados (Pilha e Fila implementadas manualmente com struct e vetores estáticos) e exercícios de lógica de…",
+    "description": "Repositório contendo implementações clássicas de Estruturas de Dados (Pilha e Fila implementadas manualmente com struct e vetores estáticos) e exercícios de lógica de programação desenvolvidos durante a graduação em Licenciatura em Computação (IFTM).",
+    "learnings": [
+      "Repositório mantido em @Jose-Net0 com documentação e histórico de commits no GitHub.",
+      "Implementação centrada em C++.",
+      "Tecnologias identificadas no projeto: C++, Pilha (LIFO), Fila (FIFO)."
+    ],
+    "tags": [
+      "C++",
+      "Pilha (LIFO)",
+      "Fila (FIFO)"
+    ],
+    "shape": "orbit",
+    "image": "",
+    "images": [],
+    "repoUrl": "https://github.com/Jose-Net0/C",
+    "demoUrl": "",
+    "stars": 0,
+    "featured": false,
+    "isReadmeAuto": true,
+    "pushedAt": "2026-12-04T18:28:23Z"
+  },
+  {
+    "id": "auto-estudos-alan-turing-notebooklm",
+    "repoName": "estudos-alan-turing-notebooklm",
+    "year": "2026",
+    "title": "Estudos Alan Turing NotebookLM",
+    "category": "Dados & IA",
+    "summary": "Caderno temático sobre Alan Turing, sua história, contribuições para a computação e influência no desenvolvimento da Inteligência Artificial, desenvolvido com o auxílio do…",
+    "description": "O tema escolhido para este caderno temático é Alan Turing e sua contribuição para a Computação e a Inteligência Artificial. A escolha surgiu principalmente da minha curiosidade em conhecer melhor a história de Turing e entender como suas ideias e trabalhos contribuíram para a evolução da computação e influenciaram o desenvolvimento da Inteligência Artificial. Além de conhecer sua trajetória, o objetivo é compreender como…",
+    "learnings": [
+      "Conhecer a história e a trajetória acadêmica e profissional de Alan Turing.",
+      "Compreender suas principais contribuições para a área da Computação.",
+      "Entender a relação de Turing com os primeiros estudos sobre Inteligência Artificial."
+    ],
+    "tags": [
+      "NotebookLM"
+    ],
+    "shape": "prism",
+    "image": "",
+    "images": [],
+    "repoUrl": "https://github.com/Jose-Net0/estudos-alan-turing-notebooklm",
+    "demoUrl": "",
+    "stars": 0,
+    "featured": false,
+    "isReadmeAuto": true,
+    "pushedAt": "2026-09-26T23:34:40Z"
   }
 ];

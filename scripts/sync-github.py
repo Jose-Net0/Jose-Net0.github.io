@@ -22,6 +22,21 @@ OUTPUT_FILE = ROOT_DIR / "js" / "github-auto.js"
 GITHUB_USER = os.environ.get("GITHUB_USER", "Jose-Net0").strip() or "Jose-Net0"
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 
+FEATURED_REPOS = {
+    "projeto-biblioteca",
+    "california-housing-ml",
+    "sistemas",
+}
+
+PRIORITY_ORDER = [
+    "projeto-biblioteca",
+    "california-housing-ml",
+    "sistemas",
+    "java",
+    "c",
+    "estudos-alan-turing-notebooklm",
+]
+
 GENERIC_TITLES = {
     "contexto",
     "contexto e objetivos",
@@ -383,6 +398,7 @@ def build_projects() -> list[dict]:
         raise RuntimeError("Resposta inesperada da API do GitHub.")
 
     projects: list[dict] = []
+    portfolio_repo = f"{GITHUB_USER}.github.io".lower()
 
     for repo in repos:
         if not isinstance(repo, dict) or not repo.get("name"):
@@ -391,7 +407,7 @@ def build_projects() -> list[dict]:
         lower_name = name.lower()
         topics = [str(t).lower() for t in (repo.get("topics") or [])]
 
-        if lower_name == GITHUB_USER.lower():
+        if lower_name in {GITHUB_USER.lower(), portfolio_repo}:
             continue
         if "ocultar" in topics:
             continue
@@ -438,6 +454,11 @@ def build_projects() -> list[dict]:
 
         raw_homepage = str(repo.get("homepage") or "").strip()
         demo_url = raw_homepage if check_url_alive(raw_homepage) else ""
+        is_featured = (
+            lower_name in FEATURED_REPOS
+            or "principal" in topics
+            or "destaque" in topics
+        )
 
         projects.append(
             {
@@ -459,10 +480,20 @@ def build_projects() -> list[dict]:
                 "repoUrl": str(repo.get("html_url") or ""),
                 "demoUrl": demo_url,
                 "stars": int(repo.get("stargazers_count") or 0),
+                "featured": is_featured,
                 "isReadmeAuto": True,
+                "pushedAt": str(repo.get("pushed_at") or repo.get("updated_at") or ""),
             }
         )
 
+    def sort_key(item: dict) -> tuple:
+        key_name = str(item.get("repoName") or "").lower()
+        is_feat = 0 if item.get("featured") else 1
+        if key_name in PRIORITY_ORDER:
+            return (is_feat, 0, PRIORITY_ORDER.index(key_name), 0, "")
+        return (is_feat, 1, 999, -int(item.get("stars") or 0), key_name)
+
+    projects.sort(key=sort_key)
     return projects
 
 
